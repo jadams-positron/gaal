@@ -67,12 +67,12 @@ All tests must pass before the task is considered complete.
 
 - `VcsGit` uses `go-git` (pure Go, no binary required).
 - `VcsMercurial`, `VcsSVN`, `VcsBazaar` spawn subprocesses. Always call `requireBinary(name)` as the **first statement** in every method that invokes a subprocess.
-- Every new backend must be added to the compile-time assertion block in `internal/repo/vcs.go`.
+- Every new backend must be added to the compile-time assertion block in `internal/core/vcs/vcs.go`.
 
 ## Cross-platform Paths
 
 - Use `filepath.Join`, `filepath.IsAbs`, `filepath.ToSlash` — never string concatenation for paths.
 - `~` expansion must handle both `~/` (POSIX) and `~\` (Windows): use `expandHome(p, home)` from `internal/skill/agents.go`.
-- Global config: use `globalConfigFilePath()` from `internal/config/config.go`.
-- User config: use `userConfigFilePath()` from `internal/config/config.go`. On macOS this returns `$XDG_CONFIG_HOME/gaal/` when set, otherwise `~/.config/gaal/` — do not call `os.UserConfigDir()` directly for user-scoped gaal paths.
+- Global config: use `platform.GlobalConfigFilePath()` from `internal/config/platform`.
+- User config: use `platform.UserConfigFilePath()` from `internal/config/platform`. On macOS this returns `$XDG_CONFIG_HOME/gaal/` when set, otherwise `~/.config/gaal/` — do not call `os.UserConfigDir()` directly for user-scoped gaal paths.
 - Cache: use `os.UserCacheDir()`.
